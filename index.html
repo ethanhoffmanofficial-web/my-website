@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoffman Home Tech | Patient, Jargon-Free Tech Coaching</title>
+  <meta name="description" content="Hoffman Home Tech — Ethan Hoffman, a South Bay native and USC Marshall School of Business graduate, offers personalized in-home tech help and group lectures." />
+
+  <!-- Google Fonts: Lora serif headings + Plus Jakarta Sans body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1B1B1B',
+            surface: '#242424',
+            surfaceLight: '#2E2E2E',
+            slateHero: '#1E2E3B',
+            nextdoorGreen: {
+              DEFAULT: '#00B246',
+              dark: '#00963B'
+            },
+            skyBrand: {
+              DEFAULT: '#4AA3DF',
+              dark: '#358AC4',
+              light: '#7CC0EE',
+              soft: 'rgba(74, 163, 223, 0.14)'
+            },
+            amberAccent: {
+              DEFAULT: '#E5A93B',
+              dark: '#C98E24',
+              soft: 'rgba(229, 169, 59, 0.15)'
+            },
+            goldBrand: {
+              DEFAULT: '#E6B84C',
+              light: '#F5D37A',
+              dark: '#B88924'
+            },
+            xmasGreen: '#15803D',
+            xmasRed: '#DC2626'
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-charcoal text-gray-200 font-sans antialiased text-base md:text-[17px] leading-relaxed selection:bg-skyBrand selection:text-white">
+
+  <!-- =========================================================
+1. STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-white/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Single-Line Brand Title -->
+        <a href="#welcome" class="font-serif text-lg sm:text-xl font-semibold text-white tracking-[0.14em] uppercase whitespace-nowrap focus:outline-none">
+          Hoffman Home Tech
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-[15px] font-medium text-gray-300">
+          <a href="#welcome" class="hover:text-skyBrand transition-colors py-2">Welcome</a>
+          <a href="#services" class="hover:text-skyBrand transition-colors py-2">Services</a>
+          <a href="#gift-certificates" class="hover:text-skyBrand transition-colors py-2">Gift Certificates</a>
+          <a href="#about-ethan" class="hover:text-skyBrand transition-colors py-2">About Ethan</a>
+          <a href="#testimonials" class="hover:text-skyBrand transition-colors py-2">Testimonials</a>
+          <a href="#community" class="hover:text-skyBrand transition-colors py-2">Community Programs</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            onclick="openBookingModal('Home Visit', 'session')"
+            class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-all active:scale-[0.98] text-sm sm:text-base whitespace-nowrap cursor-pointer">
+            Request a Home Visit
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            aria-label="Toggle Menu"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 rounded-lg border border-white/20 text-white hover:bg-surfaceLight transition-colors">
+            <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-white/15 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#welcome" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg font-medium text-white hover:bg-surfaceLight">Welcome</a>
+      <a href="#services" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg font-medium text-white hover:bg-surfaceLight">Services</a>
+      <a href="#gift-certificates" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg font-medium text-white hover:bg-surfaceLight">Gift Certificates</a>
+      <a href="#about-ethan" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg font-medium text-white hover:bg-surfaceLight">About Ethan</a>
+      <a href="#testimonials" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg font-medium text-white hover:bg-surfaceLight">Testimonials</a>
+      <a href="#community" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg font-medium text-white hover:bg-surfaceLight">Community Programs</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+2. HERO & YOUTUBE INTRODUCTION VIDEO (TOP OF PAGE)
+         ========================================================= -->
+    <section id="welcome" class="bg-gradient-to-b from-slateHero via-[#192530] to-charcoal pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b border-white/15">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- Brand Title & Crisp Horizontal Line -->
+        <div class="text-center mb-8 sm:mb-10">
+          <h1 class="font-serif text-2xl sm:text-4xl lg:text-[42px] font-normal text-white uppercase tracking-[0.28em] mb-6">
+            Hoffman Home Tech
+          </h1>
+          <div class="w-full h-px bg-white/60 max-w-4xl mx-auto"></div>
+        </div>
+
+        <!-- Embedded YouTube Introduction Video at the Very Top -->
+        <div class="max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div class="rounded-xl overflow-hidden shadow-2xl border border-white/20 bg-black aspect-video">
+            <iframe
+              class="w-full h-full border-0"
+              src="https://www.youtube.com/embed/N77PGVAvfiQ?si=MuesRvYw5Sr5rAeZ"
+              title="YouTube video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Clickable Christmas Holiday Headline & Festive Special Pill -->
+        <div class="text-center max-w-4xl mx-auto mb-12">
+          <a href="#gift-certificates" class="group block mb-7 focus:outline-none">
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight transition-transform duration-200 group-hover:scale-[1.02]">
+              <span class="text-red-500">Gifts,</span>
+              <span class="text-emerald-400"> massive sale,</span>
+              <span class="text-red-500"> and gift certificates</span>
+              <span class="text-emerald-400"> for the holiday season</span>
+            </h2>
+            <span class="inline-block mt-2 text-xs uppercase tracking-widest text-white/80 group-hover:text-white underline underline-offset-4">
+              Click here to view holiday specials &amp; gift certificates &rarr;
+            </span>
+          </a>
+
+          <!-- Holiday Special Pill (Translucent White Background, Green Text, Red Dot) -->
+          <div class="flex justify-center">
+            <a
+              href="#gift-certificates"
+              class="inline-flex flex-wrap items-center justify-center gap-2.5 bg-white/90 hover:bg-white border border-white text-xmasGreen px-5 py-2.5 rounded-full text-sm sm:text-base font-bold text-center shadow-lg transition-all">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-xmasRed animate-pulse"></span>
+              <span>Holiday Special Active: Save up to $205 on Multi-Part Packages &amp; Gift Certificates!</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Gold Italic Mission Statement Card -->
+        <div class="max-w-4xl mx-auto bg-surface rounded-2xl p-7 sm:p-10 shadow-xl border border-goldBrand/40">
+          <h3 class="font-serif italic text-2xl sm:text-3xl lg:text-[34px] font-semibold text-goldBrand leading-snug mb-5">
+            Technology Should Feel Empowering — Never Overwhelming.
+          </h3>
+          <p class="font-serif italic text-lg sm:text-xl text-goldBrand-light mb-4 leading-relaxed">
+            Hoffman Home Tech is an at-home technology service founded and operated by a Palos Verdes native, offering:
+          </p>
+          <ol class="list-decimal list-inside space-y-3 font-serif italic text-lg sm:text-xl text-goldBrand-light leading-relaxed">
+            <li>Personalized in-home help with phones, tablets, computers, printers, and other everyday devices.</li>
+            <li>Group lectures and practical tech tips that build comfort, confidence, and safety with technology.</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+3. LIST OF SERVICES
+         ========================================================= -->
+    <section id="services" class="bg-charcoal py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <!-- Section Heading -->
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white">
+            List of Services
+          </h2>
+        </div>
+
+        <!-- Services Stack -->
+        <div id="services-container">
+
+          <!-- SERVICE: 14 iPhone Tech Tips in 1 Hour -->
+          <article class="py-2">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                  14 iPhone Tech Tips in 1 Hour
+                </h3>
+              </div>
+
+              <!-- Pricing & CTA -->
+              <div class="lg:text-right shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div>
+                  <span class="text-sm text-gray-400 line-through mr-1.5">$110/hr</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-skyBrand">$90/hr</span>
+                  <span class="block text-xs font-semibold text-amberAccent uppercase tracking-wide">Holiday Special (Reg. $110/hr)</span>
+                </div>
+                <button
+                  onclick="openBookingModal('14 iPhone Tech Tips in 1 Hour', 'session')"
+                  class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg text-sm sm:text-base transition-colors cursor-pointer">
+                  Book This Session
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <p class="text-gray-300">
+                Most people already use an iPhone, and I can quickly bring you up to speed on what you are missing. In this introductory session, I will walk you through 14 simple breakthroughs that will save you cumulative hours—possibly every single week—on your phone. It is the ideal first step if you want to experience how my sessions work.
+              </p>
+
+              <div>
+                <h4 class="font-semibold text-white mb-3 text-base">What we will cover:</h4>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-gray-300">
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Scan documents with iPhone</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Schedule a text message</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Send voice message as a text</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Custom ringtones and text tones</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Using the Reminders app: setting named and repeating alarms</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Organizing and searching photos</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Using Siri shortcuts</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Managing and organizing apps on your home screen</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Checking and managing active subscriptions</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Using the camera timer for group and timed photos</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Copying and sharing AI search engine responses</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Creating and managing favorites and contacts</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Setting up emergency contacts</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Removing unwanted objects from photos</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <hr class="border-t-4 border-white/25 my-12" />
+
+          <!-- SERVICE: Everything You Need to Know About Your Computer -->
+          <article class="py-2">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                  Everything You Need to Know About Your Computer
+                </h3>
+                <p class="text-sm font-medium text-skyBrand mt-1">Available for Mac and Windows</p>
+              </div>
+
+              <div class="lg:text-right shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div>
+                  <span class="text-sm text-gray-400 line-through mr-1.5">$110/hr</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-skyBrand">$90/hr</span>
+                  <span class="block text-xs font-semibold text-amberAccent uppercase tracking-wide">Holiday Special (Reg. $110/hr)</span>
+                </div>
+                <button
+                  onclick="openBookingModal('Everything You Need to Know About Your Computer', 'session')"
+                  class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg text-sm sm:text-base transition-colors cursor-pointer">
+                  Book This Session
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-white mb-3 text-base">What we will cover:</h4>
+              <ul class="space-y-3 text-gray-300">
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Navigating the OS:</strong> File Explorer / Finder, desktop layout, and system search</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">File &amp; Folder Management:</strong> Organizing documents, downloads, and cloud drive sync</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Web Browsing &amp; Safety:</strong> Managing tabs, bookmarks, downloads, and extension basics</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">System Preferences &amp; Customization:</strong> Display, sound, trackpad/mouse, and updates</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Backup &amp; Maintenance:</strong> Setting up automated backups and keeping your system clear of clutter</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Essential Productivity Shortcuts:</strong> Copy-paste, window management, and quick multitasking</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <hr class="border-t-4 border-white/25 my-12" />
+
+          <!-- SERVICE: Everything You Need to Know About Your iPhone -->
+          <article class="py-2">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                  Everything You Need to Know About Your iPhone
+                </h3>
+              </div>
+
+              <div class="lg:text-right shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div>
+                  <span class="text-sm text-gray-400 line-through mr-1.5">$110/hr</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-skyBrand">$90/hr</span>
+                  <span class="block text-xs font-semibold text-amberAccent uppercase tracking-wide">Holiday Special (Reg. $110/hr)</span>
+                </div>
+                <button
+                  onclick="openBookingModal('Everything You Need to Know About Your iPhone', 'session')"
+                  class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg text-sm sm:text-base transition-colors cursor-pointer">
+                  Book This Session
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <p class="text-gray-300">
+                Whether you are brand new to an iPhone or you have had one for a while and finally want to understand the core fundamentals behind how it works, this program is for you.
+              </p>
+              <div>
+                <h4 class="font-semibold text-white mb-3 text-base">What we will cover:</h4>
+                <ul class="space-y-3 text-gray-300">
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Navigation &amp; System Layout:</strong> Getting around your iPhone, Control Center, notifications, and home screen customization.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Communication Suite:</strong> Phone, Messages, FaceTime, Mail, and Contacts management.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Camera &amp; Media:</strong> Using the Camera, Photos organization, Apple Music, and sharing features.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Essential Utilities &amp; Apps:</strong> Downloading apps, Notes, Maps &amp; Directions, Weather, and mobile printing.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Settings &amp; Security:</strong> Notification settings, Face ID &amp; Passcode, and Messages preferences.</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <hr class="border-t-4 border-white/25 my-12" />
+
+          <!-- SERVICE: Microsoft Word Basics -->
+          <article class="py-2">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white inline-flex items-center gap-3">
+                  <!-- Microsoft Word Logo Icon -->
+                  <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Microsoft Word Logo">
+                    <rect x="8" y="3" width="21" height="26" rx="2.5" fill="#2B7CD3"/>
+                    <path d="M8 9.5H29V16H8V9.5Z" fill="#185ABD"/>
+                    <path d="M8 16H29V22.5H8V16Z" fill="#103F91"/>
+                    <rect x="2" y="8" width="15" height="16" rx="2" fill="#185ABD"/>
+                    <path d="M5.2 12H6.9L8.1 17.4L9.4 12H10.9L12.2 17.4L13.4 12H15L13 20H11.4L10.1 14.8L8.8 20H7.2L5.2 12Z" fill="white"/>
+                  </svg>
+                  <span>Microsoft Word Basics</span>
+                </h3>
+              </div>
+
+              <div class="lg:text-right shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div>
+                  <span class="text-sm text-gray-400 line-through mr-1.5">$110/hr</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-skyBrand">$90/hr</span>
+                  <span class="block text-xs font-semibold text-amberAccent uppercase tracking-wide">Holiday Special (Reg. $110/hr)</span>
+                </div>
+                <button
+                  onclick="openBookingModal('Microsoft Word Basics', 'session')"
+                  class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg text-sm sm:text-base transition-colors cursor-pointer">
+                  Book This Session
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <p class="text-gray-300">
+                Designed for anyone who wants to confidently use Microsoft Word, this focused session walks you step-by-step through creating a polished letter, research paper, essay, or any written document from scratch.
+              </p>
+              <div>
+                <h4 class="font-semibold text-white mb-3 text-base">What we will cover:</h4>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-gray-300">
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Choosing and changing fonts</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Adjusting font sizes</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Formatting paragraph alignment</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Setting up proper indenting</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Creating page columns so content fits cleanly</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Highlighting text</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Changing text and item colors</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Inserting and positioning pictures inside documents</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Adding page numbers</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Setting up and editing headers and footers</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <hr class="border-t-4 border-white/25 my-12" />
+
+          <!-- SERVICE: New Device Data Transfer -->
+          <article class="py-2">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white inline-flex items-center gap-3">
+                  <!-- Computer-to-Computer Cable Transfer Icon -->
+                  <svg class="w-8 h-8 shrink-0 text-skyBrand" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Computer to Computer Data Transfer Icon">
+                    <rect x="2" y="5" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/>
+                    <path d="M1 15H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="19" y="15" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/>
+                    <path d="M18 25H31" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M7.5 15V20.5C7.5 22.1569 8.84315 23.5 10.5 23.5H15.5C17.1569 23.5 18.5 22.1569 18.5 20.5V19H19" stroke="#7CC0EE" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M15 9H22.5C23.6046 9 24.5 9.89543 24.5 11V13" stroke="#7CC0EE" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M22.5 11.5L24.5 13.5L26.5 11.5" stroke="#7CC0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>New Device Data Transfer</span>
+                </h3>
+              </div>
+
+              <div class="lg:text-right shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div>
+                  <span class="text-2xl sm:text-3xl font-bold text-white">$200</span>
+                  <span class="block text-xs font-semibold text-gray-400 uppercase tracking-wide">Flat Fee</span>
+                </div>
+                <button
+                  onclick="openBookingModal('New Device Data Transfer', 'session')"
+                  class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg text-sm sm:text-base transition-colors cursor-pointer">
+                  Book This Service
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <p class="text-gray-300">
+                Did you just get a new computer or phone and want to bring over all of your photos, files, contacts, and settings safely from your old device? This straightforward service handles the entire migration so you can pick up right where you left off.
+              </p>
+              <div>
+                <p class="text-skyBrand font-semibold">Supported Transfers:</p>
+                <ul class="mt-2 space-y-1.5 text-gray-300">
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Old Windows PC to New Windows PC</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Old Mac to New Mac</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Old iPhone to New iPhone</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Old Android to New Android</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <hr class="border-t-4 border-white/25 my-12" />
+
+          <!-- SERVICE: Personal Digital Security Program -->
+          <article class="py-2">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                  Personal Digital Security Program
+                </h3>
+              </div>
+
+              <div class="lg:text-right shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div>
+                  <span class="text-sm text-gray-400 line-through mr-1.5">$110/hr</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-skyBrand">$90/hr</span>
+                  <span class="block text-xs font-semibold text-amberAccent uppercase tracking-wide">Holiday Special (Reg. $110/hr)</span>
+                </div>
+                <button
+                  onclick="openBookingModal('Personal Digital Security Program', 'session')"
+                  class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg text-sm sm:text-base transition-colors cursor-pointer">
+                  Book This Session
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-white mb-3 text-base">What we will cover:</h4>
+              <ul class="space-y-3 text-gray-300">
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">FileVault &amp; Lockdown Mode:</strong> Enabling disk encryption and advanced security protection against targeted cyber threats.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Password Management &amp; Autofill:</strong> Setting up secure password managers and seamless autofill across your devices.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Scam Detection:</strong> Identifying and avoiding phishing emails, suspicious text messages, and spam phone calls.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Blocking &amp; Legacy Contacts:</strong> Managing unwanted communication and assigning legacy contacts for account access.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Medical ID &amp; Emergency SOS:</strong> Configuring critical health info and quick emergency dialing features.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Stolen Device Protection:</strong> Safeguarding accounts and credentials if your device is lost or stolen.</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <hr class="border-t-4 border-white/25 my-12" />
+
+          <!-- SERVICE: "Needs of Your Choosing" Custom Session -->
+          <article class="py-2">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                  "Needs of Your Choosing" Custom Session
+                </h3>
+              </div>
+
+              <div class="lg:text-right shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div>
+                  <span class="text-sm text-gray-400 line-through mr-1.5">$110/hr</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-skyBrand">$90/hr</span>
+                  <span class="block text-xs font-semibold text-amberAccent uppercase tracking-wide">Holiday Special (Reg. $110/hr)</span>
+                </div>
+                <button
+                  onclick="openBookingModal('&quot;Needs of Your Choosing&quot; Custom Session', 'session')"
+                  class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg text-sm sm:text-base transition-colors cursor-pointer">
+                  Book This Session
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <ul class="text-gray-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-skyBrand font-bold mt-0.5">•</span>
+                  <span>Bring your customized list of questions, technical troubleshooting needs, or specific app goals, and we will work through them together at your pace.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <hr class="border-t-4 border-white/25 my-12" />
+
+          <!-- SERVICE: iPhone Photos & Camera Mastery Package -->
+          <article class="py-2">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                  iPhone Photos &amp; Camera Mastery Package
+                </h3>
+                <p class="text-sm text-gray-400 mt-1.5 italic">
+                  (Note: Can also be booked as a standalone session for Photos Organization)
+                </p>
+              </div>
+
+              <div class="lg:text-right shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div>
+                  <span class="text-sm text-gray-400 line-through mr-1.5">$320</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-skyBrand">$270</span>
+                  <span class="block text-xs font-semibold text-amberAccent uppercase tracking-wide">Holiday Special (Reg. $320)</span>
+                </div>
+                <button
+                  onclick="openBookingModal('iPhone Photos & Camera Mastery Package', 'session')"
+                  class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg text-sm sm:text-base transition-colors cursor-pointer">
+                  Book This Package
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Day 1 -->
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-skyBrand mb-1">Day 1</span>
+                <h4 class="font-serif text-xl font-semibold text-white mb-3">Organizing, Syncing &amp; Editing Your Photos</h4>
+                <ul class="space-y-2.5 text-gray-300 text-sm sm:text-base">
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Syncing &amp; Storage:</strong> How iCloud photo syncing works between your iPhone and your computer.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Decluttering:</strong> How to easily identify and merge duplicate photos.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Organization:</strong> How to create and manage your own custom photo albums.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Sharing:</strong> How to set up a Shared Album so family and friends can add and view photos together.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Photo Editing:</strong> How to crop, apply filters, and adjust lighting, contrast, and saturation.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span><strong class="text-white">Object Removal (Clean Up):</strong> How to remove unwanted people or objects from the background of a photo using Apple Intelligence Clean Up (Available on iPhone 15 Pro, iPhone 15 Pro Max, and all iPhone 16 and iPhone 17 models).</span></li>
+                </ul>
+              </div>
+
+              <!-- Day 2 -->
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-skyBrand mb-1">Day 2</span>
+                <h4 class="font-serif text-xl font-semibold text-white mb-2">Mastering the iPhone Camera</h4>
+                <p class="text-sm text-gray-400 mb-3">Learn how to use every built-in feature of your iPhone camera so you never miss a great shot.</p>
+                <ul class="space-y-2.5 text-gray-300 text-sm sm:text-base">
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Shooting in Photo mode</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Recording Video</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Capturing wide-angle Panorama shots</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Adjusting lighting and exposure live while taking a photo</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Setting a self-timer countdown for group shots</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Cropping photos right after capture</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Applying and customizing photo filters</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <hr class="border-t-4 border-white/25 my-12" />
+
+          <!-- SERVICE: Everyday AI Mastery (2-Part Package) -->
+          <article class="py-2">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                  Everyday AI Mastery (2-Part Package)
+                </h3>
+              </div>
+
+              <div class="lg:text-right shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3">
+                <div>
+                  <span class="text-sm text-gray-400 line-through mr-1.5">$505</span>
+                  <span class="text-2xl sm:text-3xl font-bold text-skyBrand">$300</span>
+                  <span class="block text-xs font-semibold text-amberAccent uppercase tracking-wide">Holiday Special (Reg. $505)</span>
+                </div>
+                <button
+                  onclick="openBookingModal('Everyday AI Mastery (2-Part Package)', 'session')"
+                  class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-5 py-2.5 rounded-lg text-sm sm:text-base shadow-sm transition-colors cursor-pointer">
+                  Book 2-Part Package
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <p class="text-gray-300">
+                Learning AI today is just like learning how to use email when it was first introduced—it has quickly become an essential everyday skill. This two-part program demystifies artificial intelligence and teaches you how to use it practically, even in the simplest daily tasks.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Session 1 -->
+                <div class="flex flex-col">
+                  <span class="text-xs font-bold uppercase tracking-wider text-skyBrand mb-1">Session 1 (60 Mins)</span>
+                  <h4 class="font-serif text-lg font-semibold text-white mb-3">AI Foundations, Prompting &amp; Sharing</h4>
+                  <ul class="space-y-2.5 text-gray-300 text-sm sm:text-base">
+                    <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Understanding what AI actually is in plain English and comparing the major chat models (ChatGPT, Gemini, Perplexity, and others) so you know which one to use.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>Hands-on practice starting chats, asking effective questions, and crafting prompts to generate letters, images, summaries, and everyday writing.</span></li>
+                    <li class="flex items-start gap-2.5"><span class="text-skyBrand font-bold mt-0.5">•</span><span>How to share your AI chats directly with family or friends and properly format and print conversations from your home printer.</span></li>
+                  </ul>
+                </div>
+
+                <!-- Session 2 -->
+                <div class="flex flex-col">
+                  <span class="text-xs font-bold uppercase tracking-wider text-skyBrand-light mb-1">Session 2 (90 Mins)</span>
+                  <h4 class="font-serif text-lg font-semibold text-white mb-2">Integrating AI into Your Daily Tools</h4>
+                  <p class="text-xs sm:text-sm font-medium text-gray-300 mb-3">Choose how you want to bring AI into your everyday workflow (specify 1 to 3 focus areas):</p>
+                  <ol class="space-y-2.5 text-gray-300 text-sm sm:text-base list-decimal list-inside">
+                    <li><strong class="text-white">Microsoft Word:</strong> Using AI to draft letters, essays, and documents, make clean revisions, and organize bullet points.</li>
+                    <li><strong class="text-white">Google Workspace:</strong> Using AI in Gmail to draft and customize emails; Google Docs for writing and editing; Google Sheets for tables, tracking, and research; and Google Slides for presentations.</li>
+                    <li><strong class="text-white">Your Custom Pick:</strong> Bring any specific personal or work tasks you want to simplify, and we will master them together.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+4. GIFT CERTIFICATES (TOP-CENTER GOLD SAMPLE BUTTON + STAIRCASE TIMELINE)
+         ========================================================= -->
+    <section id="gift-certificates" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#151515] border-y border-white/15">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mb-4">
+            Stress-Free Technology Support Gift Certificates
+          </h2>
+          <p class="text-skyBrand-light bg-skyBrand-soft border border-skyBrand/30 rounded-xl px-5 py-3.5 text-base font-medium mb-8">
+            A great gift for a parent or loved one who needs a little extra help with their technology.
+          </p>
+
+          <!-- Top-Center Gold "Click to View Sample Certificate" Banner with Golden Bow -->
+          <div class="flex justify-center">
+            <button
+              type="button"
+              onclick="openCertificatePreview()"
+              class="group relative inline-flex items-center justify-center gap-4 bg-gradient-to-r from-[#C8962C] via-[#F2CE6B] to-[#C8962C] hover:from-[#D9A73B] hover:via-[#FBE08C] hover:to-[#D9A73B] text-charcoal font-bold px-8 py-4 rounded-2xl shadow-xl border-2 border-[#FFF1B8] transition-all hover:scale-[1.03] active:scale-[0.99] cursor-pointer">
+              <!-- Golden Ribbon Bow SVG -->
+              <svg class="w-10 h-10 shrink-0 drop-shadow-sm" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M27 33L14 54L23 51L26 57L32 36" fill="#9A6B13"/>
+                <path d="M37 33L50 54L41 51L38 57L32 36" fill="#9A6B13"/>
+                <path d="M31 29C22 15 7 15 9 27C11 37 24 35 31 31Z" fill="#B5801B" stroke="#6B4707" stroke-width="2"/>
+                <path d="M33 29C42 15 57 15 55 27C53 37 40 35 33 31Z" fill="#B5801B" stroke="#6B4707" stroke-width="2"/>
+                <rect x="27" y="24" width="10" height="11" rx="3" fill="#7D5409" stroke="#4F3404" stroke-width="1.5"/>
+              </svg>
+              <span class="font-serif text-lg sm:text-xl tracking-wide text-charcoal">
+                Click to view sample certificate
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Gift Certificate Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+
+          <!-- Tier 1: Starter Certificate ($130) -->
+          <div class="bg-surface rounded-2xl p-6 sm:p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-skyBrand bg-skyBrand-soft px-3 py-1 rounded-full">Starter</span>
+                <span class="font-serif text-3xl font-bold text-white">$130</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white mb-2">Starter Certificate</h3>
+              <p class="text-gray-300 text-sm sm:text-base mb-6">
+                One 2-hour session for any of your individualized needs.
+              </p>
+            </div>
+            <button
+              onclick="openBookingModal('Starter Certificate ($130)', 'gift')"
+              class="w-full bg-charcoal hover:bg-skyBrand text-skyBrand hover:text-white border border-skyBrand/50 font-semibold py-2.5 px-4 rounded-lg transition-colors cursor-pointer">
+              Order Starter Certificate
+            </button>
+          </div>
+
+          <!-- Tier 2: 4-Hour Flexible Tech Help ($240) -->
+          <div class="bg-surface rounded-2xl p-6 sm:p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-skyBrand bg-skyBrand-soft px-3 py-1 rounded-full">4 Hours Total</span>
+                <span class="font-serif text-3xl font-bold text-white">$240</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white mb-2">2-Session Tech Help Pack</h3>
+              <p class="text-gray-300 text-sm sm:text-base mb-6">
+                4 hours of tech help split into 2 separate installments (2-hour maximum per session) whenever the recipient needs.
+              </p>
+            </div>
+            <button
+              onclick="openBookingModal('2-Session Tech Help Pack ($240)', 'gift')"
+              class="w-full bg-charcoal hover:bg-skyBrand text-skyBrand hover:text-white border border-skyBrand/50 font-semibold py-2.5 px-4 rounded-lg transition-colors cursor-pointer">
+              Order 4-Hour Certificate
+            </button>
+          </div>
+
+          <!-- Tier 3: 4-Session Tech Help Bundle ($450) -->
+          <div class="bg-surface rounded-2xl p-6 sm:p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amberAccent bg-amberAccent-soft px-3 py-1 rounded-full">8 Hours Total</span>
+                <span class="font-serif text-3xl font-bold text-white">$450</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white mb-2">4-Session Tech Help Bundle</h3>
+              <p class="text-gray-300 text-sm sm:text-base mb-6">
+                4 different sessions, 2 hours each of dedicated, patient tech help.
+              </p>
+            </div>
+            <button
+              onclick="openBookingModal('4-Session Tech Help Bundle ($450)', 'gift')"
+              class="w-full bg-charcoal hover:bg-skyBrand text-skyBrand hover:text-white border border-skyBrand/50 font-semibold py-2.5 px-4 rounded-lg transition-colors cursor-pointer">
+              Order 4-Session Certificate
+            </button>
+          </div>
+
+          <!-- Tier 4: iPhone Basics 90-Minute Class ($90) -->
+          <div class="bg-surface rounded-2xl p-6 sm:p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-skyBrand bg-skyBrand-soft px-3 py-1 rounded-full">90-Min Class</span>
+                <span class="font-serif text-3xl font-bold text-white">$90</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white mb-2">iPhone Basics Class</h3>
+              <p class="text-gray-300 text-sm sm:text-base mb-6">
+                A 90-minute class covering iPhone basics for people who are brand new to the iPhone.
+              </p>
+            </div>
+            <button
+              onclick="openBookingModal('iPhone Basics 90-Minute Class Certificate ($90)', 'gift')"
+              class="w-full bg-charcoal hover:bg-skyBrand text-skyBrand hover:text-white border border-skyBrand/50 font-semibold py-2.5 px-4 rounded-lg transition-colors cursor-pointer">
+              Order iPhone Basics Gift
+            </button>
+          </div>
+
+          <!-- Tier 5: Computer Basics 90-Minute Class ($100) -->
+          <div class="bg-surface rounded-2xl p-6 sm:p-7 shadow-md border border-white/15 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-skyBrand bg-skyBrand-soft px-3 py-1 rounded-full">90-Min Class</span>
+                <span class="font-serif text-3xl font-bold text-white">$100</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white mb-2">Computer Basics Class</h3>
+              <p class="text-gray-300 text-sm sm:text-base mb-6">
+                A 90-minute class covering computer basics for people who are brand new to their computer.
+              </p>
+            </div>
+            <button
+              onclick="openBookingModal('Computer Basics 90-Minute Class Certificate ($100)', 'gift')"
+              class="w-full sm:w-auto sm:self-start bg-charcoal hover:bg-skyBrand text-skyBrand hover:text-white border border-skyBrand/50 font-semibold py-2.5 px-6 rounded-lg transition-colors cursor-pointer">
+              Order Computer Basics Gift
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Staircase Timeline: "Next Steps: How to Order a Gift Card" (No Boxes) -->
+        <div class="pt-4">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-10 text-center">
+            Next Steps: How to Order a Gift Card
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6 items-start">
+            <!-- Step 1 (Top Left) -->
+            <div class="relative pl-5 border-l-2 border-skyBrand md:mt-0">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-skyBrand mb-1">Step 1</span>
+              <h4 class="font-serif text-lg font-semibold text-white mb-1.5">Choose a Certificate</h4>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Click on the gift certificate option you want above.
+              </p>
+            </div>
+
+            <!-- Step 2 (Stepped Down) -->
+            <div class="relative pl-5 border-l-2 border-skyBrand md:mt-10">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-skyBrand mb-1">Step 2</span>
+              <h4 class="font-serif text-lg font-semibold text-white mb-1.5">Enter Your Details</h4>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Fill in your name, phone number, email address, and the recipient's name.
+              </p>
+            </div>
+
+            <!-- Step 3 (Stepped Down Further) -->
+            <div class="relative pl-5 border-l-2 border-skyBrand md:mt-20">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-skyBrand mb-1">Step 3</span>
+              <h4 class="font-serif text-lg font-semibold text-white mb-1.5">Comment "holiday"</h4>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Comment <strong class="text-amberAccent">"holiday"</strong> and Ethan will email you a link to pay him for the certificate.
+              </p>
+            </div>
+
+            <!-- Step 4 (Bottom Right) -->
+            <div class="relative pl-5 border-l-2 border-goldBrand md:mt-28">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-goldBrand mb-1">Step 4</span>
+              <h4 class="font-serif text-lg font-semibold text-white mb-1.5">Schedule &amp; Go</h4>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Once it's paid, Ethan will send you some times, and you'll go from there.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+5. ABOUT ETHAN SECTION
+         ========================================================= -->
+    <section id="about-ethan" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-charcoal border-b border-white/15">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Photo of Ethan -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-surface">
+              <img
+                src="uscphotofav.jpg"
+                alt="Ethan Hoffman — USC Marshall School of Business Class of 2025"
+                data-fallback-step="0"
+                onerror="handleEthanPhotoFallback(this)"
+                class="w-full h-auto object-cover block"
+              />
+            </div>
+          </div>
+
+          <!-- Concise Bio Copy -->
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-skyBrand">
+              Palos Verdes Native &bull; USC Marshall Class of 2025
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white">
+              About Ethan
+            </h2>
+            <p class="text-gray-200 leading-relaxed">
+              Ethan is a Palos Verdes native and a graduate of the USC Marshall School of Business. Seeing every day how often people feel left behind by fast-changing technology, he built Hoffman Home Tech right here in the South Bay to change that.
+            </p>
+            <p class="text-gray-300 leading-relaxed">
+              After graduating from college, Ethan saw his grandmother panic when she believed she had lost all of her emails. When he quickly recovered every file and walked her through how to retrieve them herself if it ever happened again, it immediately restored her peace of mind—and inspired him to bring that same patient, personal support to neighbors across the South Bay. Whether he is providing at-home tech help, sharing time-saving iPhone and computer tips, troubleshooting stubborn issues, or tutoring one-on-one, Ethan takes pride in delivering the best tech service in the South Bay.
+            </p>
+            <p class="text-gray-300 leading-relaxed">
+              Outside of tech coaching, Ethan is also a professional musician performing across the South Bay for private events, corporate gatherings, and local venues including Rolling Hills Country Club, Rockefeller, Shade Hotel, and Terranea.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+6. WHAT NEIGHBORS ARE SAYING (ALL 10 TESTIMONIALS — NO DATES)
+         ========================================================= -->
+    <section id="testimonials" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-white/15">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 bg-skyBrand-soft border border-skyBrand/30 text-skyBrand text-xs font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-3">
+            <span>55 Nextdoor Faves &bull; 13 Neighbor Recommendations</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mb-4">
+            What South Bay Neighbors Are Saying
+          </h2>
+          <p class="text-gray-300 text-lg">
+            Verified reviews from local neighbors across Rancho Palos Verdes, Torrance, Redondo Beach, and Playa Del Rey.
+          </p>
+        </div>
+
+        <!-- Testimonials Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="testimonials-grid">
+
+          <!-- 1. Amir Saz -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6 space-y-3">
+                <p>"I met Ethan today. My wife had seen several great reviews about him on Nextdoor regarding home technology. I contacted him, set up an appointment and made a list of concerns I had.</p>
+                <p>He addressed every issue on the list, explained, solved, gave recommendations, provided easy instructions, and shortcuts. He also provided written instructions, easy to follow for every single issue. He is patient, pleasant and knowledgeable. He is definitely our new tech guy from now on. I highly recommend Ethan."</p>
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Amir Saz</p>
+              <p class="text-sm text-gray-400">Miraleste Hills, RPV</p>
+            </div>
+          </div>
+
+          <!-- 2. Tracy Smith -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6">
+                "I highly recommend Ethan Hoffman of Hoffman Home Tech. I hired him to install several security devices at my home. He arrived on time and got right to work. He was incredibly efficient with his time and installed everything perfectly. Then he showed me exactly how to use the new equipment. I’ll definitely use Ethan again."
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Tracy Smith</p>
+              <p class="text-sm text-gray-400">Playa Del Rey Southeast</p>
+            </div>
+          </div>
+
+          <!-- 3. Lauri Gavel -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6">
+                "I am so grateful to have found Ethan at Hoffman Home Tech. I had tried everything and could not connect my computer and printer and was really lost. Ethan quickly identified the problem was due to an HP upgrade that was impacted by the WiFi guest address instead of core address I was using—he solved the problem—and more—setting up easier ways for me to access and find files, scan from my phone, and even giving me instructions for steps when I need in the future. He was responsive, respectful and soooo helpful. Very professional and fairly priced. I highly recommend him and will consider him my go-to resource for all things computer/tech related. A lifesaver!"
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Lauri Gavel</p>
+              <p class="text-sm text-gray-400">Delthorne</p>
+            </div>
+          </div>
+
+          <!-- 4. Cheryl Kelly -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6">
+                "Ethan was TREMENDOUSLY helpful and saved me almost $300 a month on my subscriptions! He’s guided on how to use my devices, to the point where I can do what he showed me after he left. He is super polite and patient when it comes to explaining how to work my devices. I referred him to a neighbor and she also had a great experience. I’d recommend him to anyone!"
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Cheryl Kelly</p>
+              <p class="text-sm text-gray-400">Old Torrance - Old Town</p>
+            </div>
+          </div>
+
+          <!-- 5. Vicki Kraft -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6">
+                "Ethan helped me with several technical challenges I was having with my slow laptop, slow desktop and not understanding how my music system worked. He helped to determine whether it was my internet/wifi connection or the computers that were causing the problems. He isolated the issues and we resolved them. He was very patient helping me understand my Sonos system and navigating Apple music. I feel more confident now thanks to his help. I highly recommend Ethan to anyone needing computer help, wanting to learn some tricks to your applications and someone who knows a lot about technology!!!"
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Vicki Kraft</p>
+              <p class="text-sm text-gray-400">Valmonte</p>
+            </div>
+          </div>
+
+          <!-- 6. Deborah Allsbrook -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6">
+                "Friendly, patient &amp; knowledgeable! Ethan is an effective communicator, bridging the gap between technical &amp; non-technical persons in need. Not only a “fixer”, but also a great teacher. Highly recommend!"
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Deborah Allsbrook</p>
+              <p class="text-sm text-gray-400">Redondo Beach</p>
+            </div>
+          </div>
+
+          <!-- 7. Mary Baker -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6">
+                "Ethan was very helpful! I learned so much about my phone and computer. Making sure I understood each step in becoming familiar with each device."
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Mary Baker</p>
+              <p class="text-sm text-gray-400">18th Below Leland</p>
+            </div>
+          </div>
+
+          <!-- 8. Karen Oliver -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6">
+                "I was so pleased with Ethan and he worked incredibly fast. He’s very knowledgeable and makes sure you understand everything you need to. Please give him a call if you need help 🙏🏻 (310) 755-5656"
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Karen Oliver</p>
+              <p class="text-sm text-gray-400">Magruder / North Torrance</p>
+            </div>
+          </div>
+
+          <!-- 9. Dj Singh -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6">
+                "An amazing resource, so friendly, respectful and makes our tech lives better. Ethan is wonderful."
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Dj Singh</p>
+              <p class="text-sm text-gray-400">The Avenues</p>
+            </div>
+          </div>
+
+          <!-- 10. Carrie Jacobs -->
+          <div class="bg-surface rounded-2xl p-7 shadow-md border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex text-amberAccent text-base tracking-wider" aria-label="5 out of 5 stars">★★★★★</div>
+                <span class="text-xs font-medium text-skyBrand bg-skyBrand-soft px-2.5 py-1 rounded-full">Nextdoor Neighbor</span>
+              </div>
+              <blockquote class="text-gray-200 leading-relaxed mb-6">
+                "Ethan is THE BEST!! He is highly professional, extremely knowledgeable, patient and readily available to help! Can’t recommend him enough!! There isn’t anyone better!"
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+              <p class="font-semibold text-white">Carrie Jacobs</p>
+              <p class="text-sm text-gray-400">Southwest Torrance</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Left-Aligned Green Rectangular Nextdoor Button -->
+        <div class="mt-10 flex justify-start">
+          <a
+            href="https://nextdoor.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 bg-nextdoorGreen hover:bg-nextdoorGreen-dark text-white font-semibold px-6 py-3.5 rounded-md shadow-md transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-white shrink-0" viewBox="0 0 24 24">
+              <path d="M12 3L2 11.5h3V20h5.5v-5.5h3V20H19v-8.5h3L12 3z"/>
+            </svg>
+            <span>Click here for Nextdoor</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+7. COMMUNITY LECTURES & ON-SITE OFFICE HOURS
+         ========================================================= -->
+    <section id="community" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="bg-gradient-to-br from-slateHero via-[#1B2834] to-surface text-white rounded-3xl p-7 sm:p-12 shadow-2xl border border-white/15 relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-skyBrand/15 blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="max-w-3xl mb-10">
+              <span class="inline-block bg-skyBrand text-white text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-3">
+                For Senior Communities, HOAs, Libraries &amp; Local Committees
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mb-4">
+                Community Lectures &amp; On-Site Office Hours
+              </h2>
+              <p class="text-gray-200 text-lg leading-relaxed">
+                Looking to bring engaging, practical tech education to your residents or members? Ethan partners with senior living communities, civic clubs, and local committees to provide tailored group masterclasses and on-site support services.
+              </p>
+            </div>
+
+            <!-- Two Featured Program Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+              <!-- Program 1 -->
+              <div class="bg-charcoal/75 backdrop-blur-sm border border-white/15 rounded-2xl p-6 sm:p-8">
+                <span class="inline-block text-skyBrand text-xs font-bold uppercase tracking-wider mb-2">Group Series</span>
+                <h3 class="font-serif text-2xl font-semibold text-white mb-3">
+                  3-Week Tech Tip Masterclass
+                </h3>
+                <p class="text-gray-300 text-sm sm:text-base mb-5">
+                  A comprehensive three-week series tailored for groups:
+                </p>
+                <ul class="space-y-3 text-gray-200 text-sm sm:text-base">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-skyBrand font-bold">Week 1:</span>
+                    <span>Covers essential security and emergency setups.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-skyBrand font-bold">Week 2:</span>
+                    <span>Focuses on communication, messaging, and shortcuts.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-skyBrand font-bold">Week 3:</span>
+                    <span>Addresses file organization, utility apps, and daily efficiency tips.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Program 2 -->
+              <div class="bg-charcoal/75 backdrop-blur-sm border border-white/15 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <span class="inline-block text-skyBrand text-xs font-bold uppercase tracking-wider mb-2">Ongoing Facility Partnership</span>
+                  <h3 class="font-serif text-2xl font-semibold text-white mb-3">
+                    Weekly On-Site "Tech Office Hours" (Retainer)
+                  </h3>
+                  <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                    Dedicated weekly drop-in office hours at your facility. Serves as a strong community marketing asset and gives residents peace of mind against digital scams and technical hurdles.
+                  </p>
+                </div>
+                <div class="mt-6 pt-5 border-t border-white/15 text-sm text-skyBrand-light font-medium">
+                  Ideal for Activity Directors, HOA Boards &amp; Library Program Coordinators
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing & CTA Bar -->
+            <div class="bg-charcoal/80 border border-white/15 rounded-xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-skyBrand font-bold mb-1">Pricing &amp; Booking</p>
+                <p class="text-white font-medium text-base sm:text-lg">
+                  Custom-quoted based on group size, topic, and schedule.
+                </p>
+              </div>
+
+              <button
+                onclick="openBookingModal('30-Minute Zoom Call', 'community')"
+                class="w-full md:w-auto bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-7 py-3.5 rounded-lg shadow-lg transition-transform hover:scale-[1.02] cursor-pointer text-center">
+                Schedule a Complimentary 30-Minute Zoom Call to Learn More
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+8. NEXT STEPS / DIRECT INQUIRY SECTION
+         ========================================================= -->
+    <section id="next-steps" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-charcoal border-t border-white/15">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-8">
+          <div class="w-11 h-11 rounded-xl bg-skyBrand-soft border border-skyBrand/40 text-skyBrand flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white mb-4">
+            Next Steps
+          </h2>
+          <div class="space-y-3 text-gray-300 text-base sm:text-lg">
+            <p>
+              Use the form below to describe your current tech issues and what you’d like help with. Please share as many details as possible so Ethan can quickly understand your setup and find the best way to support you.
+            </p>
+            <p>
+              You can expect a response from Ethan within 24 hours. Once you submit this form, he will reach out to discuss your needs and schedule an appointment. Or call/text directly at <a href="tel:3107555656" class="text-skyBrand hover:underline font-semibold">(310) 755-5656</a>.
+            </p>
+            <p class="text-white font-medium">
+              Ethan looks forward to helping you satisfy all of your tech needs!
+            </p>
+          </div>
+        </div>
+
+        <form id="inline-next-steps-form" onsubmit="handleInlineFormSubmit(event)" class="space-y-4">
+          <div>
+            <label for="inline-name" class="sr-only">Name</label>
+            <input
+              id="inline-name"
+              type="text"
+              required
+              placeholder="Name"
+              class="w-full px-4 py-3.5 rounded-md bg-charcoal border border-white/40 text-white placeholder-gray-400 focus:outline-none focus:border-skyBrand text-base"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inline-phone" class="sr-only">Phone Number</label>
+              <input
+                id="inline-phone"
+                type="tel"
+                required
+                placeholder="Phone Number"
+                class="w-full px-4 py-3.5 rounded-md bg-charcoal border border-white/40 text-white placeholder-gray-400 focus:outline-none focus:border-skyBrand text-base"
+              />
+            </div>
+            <div>
+              <label for="inline-email" class="sr-only">Email Address</label>
+              <input
+                id="inline-email"
+                type="email"
+                required
+                placeholder="Email Address"
+                class="w-full px-4 py-3.5 rounded-md bg-charcoal border border-white/40 text-white placeholder-gray-400 focus:outline-none focus:border-skyBrand text-base"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="inline-details" class="sr-only">Please describe in detail what you'd like help with.</label>
+            <textarea
+              id="inline-details"
+              rows="5"
+              required
+              placeholder="Please describe in detail what you'd like help with."
+              class="w-full px-4 py-3.5 rounded-md bg-charcoal border border-white/40 text-white placeholder-gray-400 focus:outline-none focus:border-skyBrand text-base"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="bg-skyBrand hover:bg-skyBrand-dark text-white font-serif text-lg px-9 py-3.5 rounded-lg shadow-md transition-colors cursor-pointer">
+              Submit Request
+            </button>
+          </div>
+        </form>
+
+        <div id="inline-form-success" class="hidden mt-6 bg-surface border border-skyBrand/50 rounded-xl p-6 text-white">
+          <p class="font-serif text-2xl font-semibold text-skyBrand mb-2">Thank you! Your message has been received.</p>
+          <p class="text-gray-300">Ethan will reach out within 24 hours to discuss your setup and schedule your appointment.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+9. FOOTER
+       ========================================================= -->
+  <footer class="bg-[#141414] border-t border-white/15 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-9 h-9 rounded-lg bg-skyBrand text-white flex items-center justify-center font-serif font-bold">H</div>
+          <span class="font-serif text-xl font-semibold text-white tracking-wider uppercase">Hoffman Home Tech</span>
+        </div>
+        <p class="text-gray-400 text-sm max-w-md">
+          Ethan Hoffman &bull; South Bay In-Home Tech Support, Coaching, Device Setup, Digital Security &amp; Everyday AI Training.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-gray-300">
+        <a href="#welcome" class="hover:text-skyBrand">Welcome</a>
+        <a href="#services" class="hover:text-skyBrand">Services</a>
+        <a href="#gift-certificates" class="hover:text-skyBrand">Gift Certificates</a>
+        <a href="#about-ethan" class="hover:text-skyBrand">About Ethan</a>
+        <a href="#testimonials" class="hover:text-skyBrand">Testimonials</a>
+        <a href="#community" class="hover:text-skyBrand">Community Lectures</a>
+        <a href="tel:3107555656" class="text-skyBrand hover:underline">(310) 755-5656</a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <p>&copy; <span id="current-year"></span> Hoffman Home Tech. All rights reserved.</p>
+      <p>South Bay In-Home &amp; Remote Zoom Coaching Sessions Available</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       IN-PAGE SAMPLE CERTIFICATE LIGHTBOX PREVIEW MODAL
+       ========================================================= -->
+  <div id="certificate-preview-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="cert-preview-title" role="dialog" aria-modal="true">
+    <div onclick="closeCertificatePreview()" class="fixed inset-0 bg-black/85 backdrop-blur-xs transition-opacity"></div>
+
+    <div class="flex min-h-full items-center justify-center p-4">
+      <div class="relative w-full max-w-4xl bg-surface rounded-2xl shadow-2xl border border-goldBrand/50 p-4 sm:p-6 z-10">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="cert-preview-title" class="font-serif text-lg sm:text-xl font-semibold text-goldBrand">
+            Sample Gift Certificate Preview
+          </h3>
+          <button
+            onclick="closeCertificatePreview()"
+            aria-label="Close sample certificate preview"
+            class="w-9 h-9 rounded-full bg-charcoal hover:bg-surfaceLight text-gray-300 hover:text-white border border-white/15 flex items-center justify-center transition-colors cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-white/15 bg-[#0E1E38]">
+          <img
+            src="Gift Certificate.png"
+            alt="Full Size Sample Gift Certificate"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            class="w-full h-auto max-h-[80vh] object-contain mx-auto"
+          />
+
+          <!-- High-Resolution Embedded Replica Fallback if PNG is not adjacent -->
+          <div class="hidden grid grid-cols-1 md:grid-cols-12 text-left">
+            <div class="md:col-span-4 bg-[#0E1E38] p-6 sm:p-8 flex flex-col justify-between text-white">
+              <div>
+                <div class="w-12 h-2 bg-red-700 rounded-full mb-4"></div>
+                <p class="font-serif text-lg tracking-widest leading-snug font-bold">HOFFMAN<br>HOME TECH</p>
+              </div>
+              <div class="my-8">
+                <p class="font-serif text-6xl font-bold leading-none">2</p>
+                <p class="text-xs tracking-widest uppercase text-gray-300 mt-2">Hours of custom tech help</p>
+              </div>
+              <p class="text-xs text-gray-400">SAMPLE CERTIFICATE<br>For display purposes only</p>
+            </div>
+            <div class="md:col-span-8 bg-[#F4F6F9] p-6 sm:p-10 text-[#0E1E38] flex flex-col justify-between space-y-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-blue-700 uppercase">HOFFMANHOMETECH.COM</p>
+                <p class="font-serif text-3xl sm:text-4xl font-bold leading-tight mt-1">Gift Certificate</p>
+                <p class="text-sm text-gray-600 mt-1">Official certificate for tech assistance</p>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div class="border-b border-gray-400 pb-1 text-gray-500">PRESENTED TO: Recipient name</div>
+                <div class="border-b border-gray-200 pb-2"><span class="font-bold text-blue-800 uppercase text-xs mr-3">Good For</span> 1 one-time custom tech help session</div>
+                <div class="border-b border-gray-200 pb-2"><span class="font-bold text-blue-800 uppercase text-xs mr-3">Session Length</span> 2 hours, one time only. No rollover.</div>
+                <div class="border-b border-gray-200 pb-2"><span class="font-bold text-blue-800 uppercase text-xs mr-3">Valid Through</span> 6 months, until June 1, 2027</div>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-blue-800 uppercase tracking-wider mb-2">How To Redeem</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-gray-700">
+                  <div>
+                    <p class="font-serif font-bold text-sm text-[#0E1E38]">Contact</p>
+                    <p>Email Ethan and tell him you'd like to purchase a certificate.</p>
+                  </div>
+                  <div>
+                    <p class="font-serif font-bold text-sm text-[#0E1E38]">Payment</p>
+                    <p>Ethan will send his Zelle and Venmo info, used only to purchase your certificate.</p>
+                  </div>
+                  <div>
+                    <p class="font-serif font-bold text-sm text-[#0E1E38]">Schedule</p>
+                    <p>Ethan will send dates he's available to meet you before the expiration date.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-between text-xs text-gray-700 border-t border-gray-300 pt-3">
+                <span>Signed by Ethan Hoffman</span>
+                <span>Date issued</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SIMPLIFIED REQUEST A HOME VISIT / GIFT / COMMUNITY MODAL
+       ========================================================= -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div onclick="closeBookingModal()" class="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity"></div>
+
+    <div class="flex min-h-full items-center justify-center p-4">
+      <div class="relative w-full max-w-xl bg-surface rounded-2xl shadow-2xl border border-white/20 p-6 sm:p-8 z-10">
+        <button
+          onclick="closeBookingModal()"
+          aria-label="Close modal"
+          class="absolute top-5 right-5 w-10 h-10 rounded-full bg-charcoal hover:bg-surfaceLight text-gray-300 hover:text-white border border-white/15 flex items-center justify-center transition-colors cursor-pointer">
+          ✕
+        </button>
+
+        <!-- Form View -->
+        <div id="modal-form-view">
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">
+            Request a Home Visit
+          </h3>
+          <p id="modal-subtitle" class="text-sm text-gray-300 mb-5">
+            Expect a response from Ethan within 24 hours to discuss your setup and schedule your appointment.
+          </p>
+
+          <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
+            <input type="hidden" id="selected-item-name" value="" />
+
+            <div>
+              <label for="client-name" class="block text-sm font-medium text-gray-200 mb-1">Name *</label>
+              <input id="client-name" type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
+            </div>
+
+            <div>
+              <label for="client-phone" class="block text-sm font-medium text-gray-200 mb-1">Phone Number *</label>
+              <input id="client-phone" type="tel" required placeholder="(310) 555-0199" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
+            </div>
+
+            <div>
+              <label for="client-email" class="block text-sm font-medium text-gray-200 mb-1">Email Address *</label>
+              <input id="client-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
+            </div>
+
+            <!-- Conditional Options: Session Format vs Gift Recipient vs Community Organization -->
+            <div id="session-format-group">
+              <label for="session-format" class="block text-sm font-medium text-gray-200 mb-1">Preferred Format</label>
+              <select id="session-format" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white focus:outline-none focus:border-skyBrand text-base">
+                <option value="In-Home Visit">In-Home Coaching Visit (South Bay)</option>
+                <option value="Zoom Remote Session">Remote Zoom Screen-Share Session</option>
+              </select>
+            </div>
+
+            <div id="gift-delivery-group" class="hidden">
+              <label for="gift-recipient" class="block text-sm font-medium text-gray-200 mb-1">Recipient Name *</label>
+              <input id="gift-recipient" type="text" placeholder="Recipient's Name" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
+            </div>
+
+            <div id="community-org-group" class="hidden">
+              <label for="community-org" class="block text-sm font-medium text-gray-200 mb-1">Community, HOA, Library, or Club Name *</label>
+              <input id="community-org" type="text" placeholder="e.g., Oakridge Senior Living / Local Library" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
+            </div>
+
+            <!-- Notes box (Hidden for Gift Certificate Orders) -->
+            <div id="client-notes-group">
+              <label for="client-notes" class="block text-sm font-medium text-gray-200 mb-1">Please describe in detail what you'd like help with</label>
+              <textarea id="client-notes" rows="3" placeholder="Share details about your devices (iPhone, Mac, Windows PC) or specific goals..." class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base"></textarea>
+            </div>
+
+            <button id="modal-submit-btn" type="submit" class="w-full bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold py-3.5 px-6 rounded-lg shadow-md transition-colors text-base sm:text-lg cursor-pointer">
+              Send Request to Ethan
+            </button>
+          </form>
+        </div>
+
+        <!-- Instant Confirmation View -->
+        <div id="modal-success-view" class="hidden text-center py-6 space-y-4">
+          <div class="w-16 h-16 rounded-full bg-skyBrand-soft border border-skyBrand text-skyBrand flex items-center justify-center mx-auto text-3xl font-bold">
+            ✓
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+            Request Received!
+          </h3>
+          <p class="text-gray-300 max-w-md mx-auto">
+            Thank you, <strong id="confirm-name" class="text-white">Friend</strong>! Your request has been sent. Ethan will reach out within 24 hours with next steps.
+          </p>
+          <div class="pt-4">
+            <button onclick="closeBookingModal()" class="bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold px-7 py-3 rounded-lg cursor-pointer">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERACTIVITY
+       ========================================================= -->
+  <script>
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Fallback handler for USCphoto.png filename variations
+    function handleEthanPhotoFallback(img) {
+      const candidates = ['uscphoto.png', 'USCphoto.jpg', 'uscphoto.jpg', 'USCphoto.jpeg', 'uscphoto.jpeg', 'USCphoto.PNG'];
+      const step = parseInt(img.getAttribute('data-fallback-step') || '0', 10);
+      if (step < candidates.length) {
+        img.setAttribute('data-fallback-step', String(step + 1));
+        img.src = candidates[step];
+      } else {
+        img.onerror = null;
+      }
+    }
+
+    // Mobile Navigation Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('menu-icon-open').classList.remove('hidden');
+      document.getElementById('menu-icon-close').classList.add('hidden');
+    }
+
+    // Sample Certificate In-Page Lightbox Preview Controls
+    function openCertificatePreview() {
+      document.getElementById('certificate-preview-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertificatePreview() {
+      document.getElementById('certificate-preview-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Booking / Gift Certificate / Community Modal Controls
+    function openBookingModal(itemName, mode) {
+      const modal = document.getElementById('booking-modal');
+      document.getElementById('modal-form-view').classList.remove('hidden');
+      document.getElementById('modal-success-view').classList.add('hidden');
+      document.getElementById('selected-item-name').value = itemName || '';
+
+      const title = document.getElementById('modal-title');
+      const subtitle = document.getElementById('modal-subtitle');
+      const submitBtn = document.getElementById('modal-submit-btn');
+      const sessionGroup = document.getElementById('session-format-group');
+      const giftGroup = document.getElementById('gift-delivery-group');
+      const giftRecipientInput = document.getElementById('gift-recipient');
+      const communityGroup = document.getElementById('community-org-group');
+      const notesGroup = document.getElementById('client-notes-group');
+
+      sessionGroup.classList.add('hidden');
+      giftGroup.classList.add('hidden');
+      giftRecipientInput.required = false;
+      communityGroup.classList.add('hidden');
+      notesGroup.classList.remove('hidden');
+
+      if (mode === 'gift') {
+        title.textContent = 'Order Gift Certificate';
+        subtitle.textContent = itemName
+          ? 'Selected: ' + itemName + '. Ethan will email you a payment link shortly.'
+          : 'Complete the details below and Ethan will email you a payment link.';
+        giftGroup.classList.remove('hidden');
+        giftRecipientInput.required = true;
+        notesGroup.classList.add('hidden');
+        submitBtn.textContent = 'Order Gift Certificate';
+      } else if (mode === 'community') {
+        title.textContent = 'Schedule a 30-Minute Zoom Call';
+        subtitle.textContent = 'Expect a response from Ethan within 24 hours to coordinate your Zoom call.';
+        communityGroup.classList.remove('hidden');
+        submitBtn.textContent = 'Send Request to Ethan';
+      } else {
+        title.textContent = 'Request a Home Visit';
+        subtitle.textContent = 'Expect a response from Ethan within 24 hours to discuss your setup and schedule your appointment.';
+        sessionGroup.classList.remove('hidden');
+        submitBtn.textContent = 'Send Request to Ethan';
+      }
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const clientName = document.getElementById('client-name').value.trim() || 'Friend';
+      document.getElementById('confirm-name').textContent = clientName;
+
+      document.getElementById('modal-form-view').classList.add('hidden');
+      document.getElementById('modal-success-view').classList.remove('hidden');
+    }
+
+    function handleInlineFormSubmit(event) {
+      event.preventDefault();
+      document.getElementById('inline-next-steps-form').classList.add('hidden');
+      document.getElementById('inline-form-success').classList.remove('hidden');
+    }
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeBookingModal();
+        closeCertificatePreview();
+      }
+    });
+  </script>
+</body>
+</html>
