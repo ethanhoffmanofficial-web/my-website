@@ -1174,64 +1174,36 @@
           </div>
         </div>
 
-        <form id="inline-next-steps-form" onsubmit="handleInlineFormSubmit(event)" class="space-y-4">
-          <div>
-            <label for="inline-name" class="sr-only">Name</label>
-            <input
-              id="inline-name"
-              type="text"
-              required
-              placeholder="Name"
-              class="w-full px-4 py-3.5 rounded-md bg-charcoal border border-white/40 text-white placeholder-gray-400 focus:outline-none focus:border-skyBrand text-base"
-            />
-          </div>
+        <form
+          id="booking-modal-form"
+          action="https://formspree.io/f/xpprjvdv"
+          method="POST"
+          data-mode=""
+          onsubmit="handleBookingSubmit(event)"
+          class="space-y-4"
+        >
+          <input type="hidden" name="form_type" id="booking-form-type" value="Session">
+          <input type="hidden" name="selected_item" id="selected-item-name" value="">
+          <input type="hidden" name="_subject" id="booking-subject" value="New website request">
+          <input type="hidden" name="_replyto" id="booking-replyto" value="">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="inline-phone" class="sr-only">Phone Number</label>
-              <input
-                id="inline-phone"
-                type="tel"
-                required
-                placeholder="Phone Number"
-                class="w-full px-4 py-3.5 rounded-md bg-charcoal border border-white/40 text-white placeholder-gray-400 focus:outline-none focus:border-skyBrand text-base"
-              />
-            </div>
-            <div>
-              <label for="inline-email" class="sr-only">Email Address</label>
-              <input
-                id="inline-email"
-                type="email"
-                required
-                placeholder="Email Address"
-                class="w-full px-4 py-3.5 rounded-md bg-charcoal border border-white/40 text-white placeholder-gray-400 focus:outline-none focus:border-skyBrand text-base"
-              />
-            </div>
-          </div>
+          <input id="client-name" name="name" type="text" required>
+          <input id="client-phone" name="phone" type="tel" required>
+          <input id="client-email" name="email" type="email" required>
 
-          <div>
-            <label for="inline-details" class="sr-only">Please describe in detail what you'd like help with.</label>
-            <textarea
-              id="inline-details"
-              rows="5"
-              required
-              placeholder="Please describe in detail what you'd like help with."
-              class="w-full px-4 py-3.5 rounded-md bg-charcoal border border-white/40 text-white placeholder-gray-400 focus:outline-none focus:border-skyBrand text-base"></textarea>
-          </div>
+          <select id="session-format" name="session_format">
+            <!-- existing options -->
+          </select>
 
-          <div class="pt-2">
-            <button
-              type="submit"
-              class="bg-skyBrand hover:bg-skyBrand-dark text-white font-serif text-lg px-9 py-3.5 rounded-lg shadow-md transition-colors cursor-pointer">
-              Submit Request
-            </button>
-          </div>
+          <input id="gift-recipient" name="recipient_name" type="text">
+          <input id="community-org" name="community_org" type="text">
+          <textarea id="client-notes" name="details" rows="3"></textarea>
+
+          <button id="modal-submit-btn" type="submit" class="w-full bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold py-3.5 px-6 rounded-lg shadow-md transition-colors text-base sm:text-lg cursor-pointer">
+            Send Request to Ethan
+          </button>
         </form>
-
-        <div id="inline-form-success" class="hidden mt-6 bg-surface border border-skyBrand/50 rounded-xl p-6 text-white">
-          <p class="font-serif text-2xl font-semibold text-skyBrand mb-2">Thank you! Your message has been received.</p>
-          <p class="text-gray-300">Ethan will reach out within 24 hours to discuss your setup and schedule your appointment.</p>
-        </div>
       </div>
     </section>
   </main>
@@ -1310,7 +1282,7 @@
             </div>
             <div class="md:col-span-8 bg-[#F4F6F9] p-6 sm:p-10 text-[#0E1E38] flex flex-col justify-between space-y-6">
               <div>
-                <p class="text-xs font-bold tracking-widest text-blue-700 uppercase">HOFFMANHOMETECH.COM</p>
+                <p class="text-xs font-bold tracking-widest text-blue-700 uppercase mb-2">HOFFMANHOMETECH.COM</p>
                 <p class="font-serif text-3xl sm:text-4xl font-bold leading-tight mt-1">Gift Certificate</p>
                 <p class="text-sm text-gray-600 mt-1">Official certificate for tech assistance</p>
               </div>
@@ -1372,48 +1344,31 @@
             Expect a response from Ethan within 24 hours to discuss your setup and schedule your appointment.
           </p>
 
-          <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
-            <input type="hidden" id="selected-item-name" value="" />
+          <form
+            id="booking-modal-form"
+            action="https://formspree.io/f/xpprjvdv"
+            method="POST"
+            data-mode=""
+            onsubmit="handleBookingSubmit(event)"
+            class="space-y-4"
+          >
+            <input type="hidden" name="form_type" id="booking-form-type" value="Session">
+            <input type="hidden" name="selected_item" id="selected-item-name" value="">
+            <input type="hidden" name="_subject" id="booking-subject" value="New website request">
+            <input type="hidden" name="_replyto" id="booking-replyto" value="">
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
-            <div>
-              <label for="client-name" class="block text-sm font-medium text-gray-200 mb-1">Name *</label>
-              <input id="client-name" type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
-            </div>
+            <input id="client-name" name="name" type="text" required>
+            <input id="client-phone" name="phone" type="tel" required>
+            <input id="client-email" name="email" type="email" required>
 
-            <div>
-              <label for="client-phone" class="block text-sm font-medium text-gray-200 mb-1">Phone Number *</label>
-              <input id="client-phone" type="tel" required placeholder="(310) 555-0199" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
-            </div>
+            <select id="session-format" name="session_format">
+              <!-- existing options -->
+            </select>
 
-            <div>
-              <label for="client-email" class="block text-sm font-medium text-gray-200 mb-1">Email Address *</label>
-              <input id="client-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
-            </div>
-
-            <!-- Conditional Options: Session Format vs Gift Recipient vs Community Organization -->
-            <div id="session-format-group">
-              <label for="session-format" class="block text-sm font-medium text-gray-200 mb-1">Preferred Format</label>
-              <select id="session-format" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white focus:outline-none focus:border-skyBrand text-base">
-                <option value="In-Home Visit">In-Home Coaching Visit (South Bay)</option>
-                <option value="Zoom Remote Session">Remote Zoom Screen-Share Session</option>
-              </select>
-            </div>
-
-            <div id="gift-delivery-group" class="hidden">
-              <label for="gift-recipient" class="block text-sm font-medium text-gray-200 mb-1">Recipient Name *</label>
-              <input id="gift-recipient" type="text" placeholder="Recipient's Name" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
-            </div>
-
-            <div id="community-org-group" class="hidden">
-              <label for="community-org" class="block text-sm font-medium text-gray-200 mb-1">Community, HOA, Library, or Club Name *</label>
-              <input id="community-org" type="text" placeholder="e.g., Oakridge Senior Living / Local Library" class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base" />
-            </div>
-
-            <!-- Notes box (Hidden for Gift Certificate Orders) -->
-            <div id="client-notes-group">
-              <label for="client-notes" class="block text-sm font-medium text-gray-200 mb-1">Please describe in detail what you'd like help with</label>
-              <textarea id="client-notes" rows="3" placeholder="Share details about your devices (iPhone, Mac, Windows PC) or specific goals..." class="w-full px-4 py-3 rounded-lg bg-charcoal border border-white/30 text-white placeholder-gray-500 focus:outline-none focus:border-skyBrand text-base"></textarea>
-            </div>
+            <input id="gift-recipient" name="recipient_name" type="text">
+            <input id="community-org" name="community_org" type="text">
+            <textarea id="client-notes" name="details" rows="3"></textarea>
 
             <button id="modal-submit-btn" type="submit" class="w-full bg-skyBrand hover:bg-skyBrand-dark text-white font-semibold py-3.5 px-6 rounded-lg shadow-md transition-colors text-base sm:text-lg cursor-pointer">
               Send Request to Ethan
@@ -1491,26 +1446,25 @@
     // Booking / Gift Certificate / Community Modal Controls
     function openBookingModal(itemName, mode) {
       const modal = document.getElementById('booking-modal');
-      document.getElementById('modal-form-view').classList.remove('hidden');
-      document.getElementById('modal-success-view').classList.add('hidden');
+      const form = document.getElementById('booking-modal-form');
+
+      form.dataset.mode = mode || 'session';
       document.getElementById('selected-item-name').value = itemName || '';
 
-      const title = document.getElementById('modal-title');
-      const subtitle = document.getElementById('modal-subtitle');
-      const submitBtn = document.getElementById('modal-submit-btn');
-      const sessionGroup = document.getElementById('session-format-group');
-      const giftGroup = document.getElementById('gift-delivery-group');
-      const giftRecipientInput = document.getElementById('gift-recipient');
-      const communityGroup = document.getElementById('community-org-group');
-      const notesGroup = document.getElementById('client-notes-group');
+      const communityOrgInput = document.getElementById('community-org');
 
-      sessionGroup.classList.add('hidden');
-      giftGroup.classList.add('hidden');
-      giftRecipientInput.required = false;
-      communityGroup.classList.add('hidden');
-      notesGroup.classList.remove('hidden');
+      communityOrgInput.required = false;
 
       if (mode === 'gift') {
+        const title = document.getElementById('modal-title');
+        const subtitle = document.getElementById('modal-subtitle');
+        const submitBtn = document.getElementById('modal-submit-btn');
+        const sessionGroup = document.getElementById('session-format-group');
+        const giftGroup = document.getElementById('gift-delivery-group');
+        const giftRecipientInput = document.getElementById('gift-recipient');
+        const communityGroup = document.getElementById('community-org-group');
+        const notesGroup = document.getElementById('client-notes-group');
+
         title.textContent = 'Order Gift Certificate';
         subtitle.textContent = itemName
           ? 'Selected: ' + itemName + '. Ethan will email you a payment link shortly.'
@@ -1520,11 +1474,30 @@
         notesGroup.classList.add('hidden');
         submitBtn.textContent = 'Order Gift Certificate';
       } else if (mode === 'community') {
+        communityOrgInput.required = true;
+        const title = document.getElementById('modal-title');
+        const subtitle = document.getElementById('modal-subtitle');
+        const submitBtn = document.getElementById('modal-submit-btn');
+        const sessionGroup = document.getElementById('session-format-group');
+        const giftGroup = document.getElementById('gift-delivery-group');
+        const giftRecipientInput = document.getElementById('gift-recipient');
+        const communityGroup = document.getElementById('community-org-group');
+        const notesGroup = document.getElementById('client-notes-group');
+
         title.textContent = 'Schedule a 30-Minute Zoom Call';
         subtitle.textContent = 'Expect a response from Ethan within 24 hours to coordinate your Zoom call.';
         communityGroup.classList.remove('hidden');
         submitBtn.textContent = 'Send Request to Ethan';
       } else {
+        const title = document.getElementById('modal-title');
+        const subtitle = document.getElementById('modal-subtitle');
+        const submitBtn = document.getElementById('modal-submit-btn');
+        const sessionGroup = document.getElementById('session-format-group');
+        const giftGroup = document.getElementById('gift-delivery-group');
+        const giftRecipientInput = document.getElementById('gift-recipient');
+        const communityGroup = document.getElementById('community-org-group');
+        const notesGroup = document.getElementById('client-notes-group');
+
         title.textContent = 'Request a Home Visit';
         subtitle.textContent = 'Expect a response from Ethan within 24 hours to discuss your setup and schedule your appointment.';
         sessionGroup.classList.remove('hidden');
@@ -1540,18 +1513,81 @@
       document.body.style.overflow = '';
     }
 
-    function handleBookingSubmit(event) {
-      event.preventDefault();
-      const clientName = document.getElementById('client-name').value.trim() || 'Friend';
-      document.getElementById('confirm-name').textContent = clientName;
+    async function submitToFormspree(form, submitButton) {
+      const originalText = submitButton.textContent;
 
-      document.getElementById('modal-form-view').classList.add('hidden');
-      document.getElementById('modal-success-view').classList.remove('hidden');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error('Form submission failed');
+        }
+
+        return true;
+      } catch (error) {
+        console.error(error);
+        alert('Sorry, your request could not be sent. Please try again or call (310) 755-5656.');
+        return false;
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+      }
     }
 
-    function handleInlineFormSubmit(event) {
+    async function handleBookingSubmit(event) {
       event.preventDefault();
-      document.getElementById('inline-next-steps-form').classList.add('hidden');
+
+      const form = event.currentTarget;
+      const submitButton = document.getElementById('modal-submit-btn');
+      const name = document.getElementById('client-name').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const mode = form.dataset.mode || 'session';
+      const selectedItem = document.getElementById('selected-item-name').value;
+      const formType = mode === 'gift'
+        ? 'Gift Certificate'
+        : mode === 'community'
+          ? 'Community Program'
+          : 'Session / Home Visit';
+
+      document.getElementById('booking-form-type').value = formType;
+      document.getElementById('booking-subject').value =
+        `New ${formType} request — ${selectedItem || 'Website Submission'}`;
+      document.getElementById('booking-replyto').value = email;
+
+      const submitted = await submitToFormspree(form, submitButton);
+
+      if (!submitted) return;
+
+      document.getElementById('confirm-name').textContent = name || 'Friend';
+      document.getElementById('modal-form-view').classList.add('hidden');
+      document.getElementById('modal-success-view').classList.remove('hidden');
+      form.reset();
+    }
+
+    async function handleInlineFormSubmit(event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const email = document.getElementById('inline-email').value.trim();
+
+      document.getElementById('inline-replyto').value = email;
+
+      const submitted = await submitToFormspree(form, submitButton);
+
+      if (!submitted) return;
+
+      form.reset();
+      form.classList.add('hidden');
       document.getElementById('inline-form-success').classList.remove('hidden');
     }
 
